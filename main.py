@@ -2,10 +2,18 @@ import datetime
 import json
 import sys
 
+
+# get the current time, without the microseconds
 def get_time():
     return str(datetime.datetime.now().replace(microsecond=0))
 
+
+
 def list_tasks(status=""):
+    """
+    List all tasks.
+    Filter by status if provided
+    """
     if status not in ["", "todo", "in-progress", "done"]:
         sys.exit(f"Invalid status: {status}")
     with open('data.json', 'r') as file:
@@ -20,6 +28,37 @@ def list_tasks(status=""):
             print(data[task])
 
 
+# adding a new task
+def add_task(description:str):
+    """
+    Add a new task.
+    description should be a string.
+    """
+    if not description:
+        sys.exit(f"Task description is required")
+    elif type(description) is not str:
+        sys.exit(f"Task description must be a string")
+
+    with open('data.json', 'r') as file:
+        tasks = json.load(file)
+    # print(len(tasks.keys()))
+
+    task_id = str(len(tasks.keys()) + 1)
+    new_task = {
+        "description": description,
+        "status": "todo",
+        "createdAt": get_time(),
+        "updatedAt": get_time()
+    }
+    tasks[task_id] = new_task
+    with open('data.json', 'w') as file:
+        data = json.dumps(tasks, indent=4)
+        file.write(data)
+
+    print(f"Task added successfully\n(Task ID:{task_id})")
+
+
+
 task1 = {
     "description":"test task",
     "status": "todo",
@@ -27,14 +66,4 @@ task1 = {
     "updatedAt": get_time(),
 }
 
-
-example_tasks = {
-    "1":task1,
-    "2":task1
-}
-"""
-with open('data.json', 'w') as file:
-    tempData = json.dumps(example_tasks, indent=4)
-    file.write(tempData)
-"""
-list_tasks("in-asasd")
+add_task()
