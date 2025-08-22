@@ -1,12 +1,15 @@
 import datetime
 import json
 import sys
+import os
 
 
-# get the current time, without the microseconds
+
 def get_time():
+    """
+    Get the current time, without the microseconds
+    """
     return str(datetime.datetime.now().replace(microsecond=0))
-
 
 
 def list_tasks(status=""):
@@ -19,6 +22,8 @@ def list_tasks(status=""):
     with open('data.json', 'r') as file:
         data = json.load(file)
         # print(data, '\n\n')
+    if len(data.keys()) == 0:
+        print("No tasks found")
     if not status:
         for key, value in data.items():
             print(f"{key}: {value}")
@@ -90,7 +95,7 @@ def update(task_id:int, description:str):
         file.write(data)
 
 
-def delete(task_id:int):
+def delete_task(task_id:int):
     with open('data.json', 'r') as file:
         tasks = json.load(file)
     task_id = str(task_id)
@@ -102,11 +107,56 @@ def delete(task_id:int):
         data = json.dumps(tasks, indent=4)
         file.write(data)
 
-task1 = {
-    "description":"test task",
-    "status": "todo",
-    "createdAt": get_time(),
-    "updatedAt": get_time(),
-}
 
-delete(7)
+def main():
+    print(sys.argv)
+    arguments = len(sys.argv)
+    if arguments < 2:
+        sys.exit("Too few arguments")
+    elif arguments > 4:
+        sys.exit("Too many arguments")
+    else:
+        if sys.argv[1] == "list":
+            if arguments == 2:
+                list_tasks()
+            elif arguments == 3:
+                list_tasks(sys.argv[2])
+            else:
+                sys.exit(f"Invalid argument(s)")
+        elif sys.argv[1] == "update":
+            if arguments < 4:
+                sys.exit(f"Too few arguments")
+            elif arguments > 4:
+                sys.exit(f"Too many arguments")
+
+            if not sys.argv[2].isdigit():
+                sys.exit(f"Task ID should be an integer")
+            update(int(sys.argv[2]), sys.argv[3])
+        elif sys.argv[1] == "add":
+            if arguments > 3:
+                sys.exit("Too many arguments")
+            add_task(sys.argv[2])
+        elif sys.argv[1] == "delete":
+            if arguments > 3:
+                sys.exit(f"Too many arguments")
+            if not sys.argv[2].isdigit():
+                sys.exit(f"Task ID should be an integer")
+            delete_task(int(sys.argv[2]))
+        elif sys.argv[1] == "mark":
+            if arguments > 4:
+                sys.exit(f"Too many arguments")
+            elif arguments < 4:
+                sys.exit(f"Too few arguments")
+
+            if not sys.argv[2].isdigit():
+                sys.exit(f"Task ID should be an integer")
+
+            mark(int(sys.argv[2]), sys.argv[3])
+
+
+# create a json file to store tasks information
+if not os.path.exists('data.json'):
+    with open('data.json', 'w') as new_file:
+        new_file.write("{\n\t\n}")
+
+main()
