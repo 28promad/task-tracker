@@ -76,11 +76,22 @@ def mark(task_id:int, status:str):
 
     print(f"Marked '{tasks[task_id]["description"]}' as\n\t {status}")
 
+
+def update(task_id:int, description:str):
+    with open('data.json', 'r') as file:
+        tasks = json.load(file)
+    task_id = str(task_id)
+    if task_id not in tasks.keys():
+        sys.exit(f"Task ID not found: {task_id}")
+    tasks[task_id]["description"] = description
+    tasks[task_id]["updatedAt"] = get_time()
+    with open('data.json', 'w') as file:
+        data = json.dumps(tasks, indent=4)
+        file.write(data)
+
 task1 = {
     "description":"test task",
     "status": "todo",
     "createdAt": get_time(),
     "updatedAt": get_time(),
 }
-
-mark(3, "done")
