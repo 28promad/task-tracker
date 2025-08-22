@@ -68,6 +68,7 @@ def mark(task_id:int, status:str):
     with open('data.json', 'r') as file:
         tasks = json.load(file)
     tasks[task_id]["status"] = status
+    tasks[task_id]["updatedAt"] = get_time()
 
     with open('data.json', 'w') as file:
         data = json.dumps(tasks, indent=4)
