@@ -58,6 +58,22 @@ def add_task(description:str):
     print(f"Task added successfully\n(Task ID:{task_id})")
 
 
+def mark(task_id:int, status:str):
+    """
+    Change the status of a task.
+    """
+    if status not in ["todo", "in-progress", "done"]:
+        sys.exit(f"Invalid status: {status}")
+    task_id = str(task_id)
+    with open('data.json', 'r') as file:
+        tasks = json.load(file)
+    tasks[task_id]["status"] = status
+
+    with open('data.json', 'w') as file:
+        data = json.dumps(tasks, indent=4)
+        file.write(data)
+
+    print(f"Marked '{tasks[task_id]["description"]}' as\n\t {status}")
 
 task1 = {
     "description":"test task",
@@ -66,4 +82,4 @@ task1 = {
     "updatedAt": get_time(),
 }
 
-add_task()
+mark(3, "done")
