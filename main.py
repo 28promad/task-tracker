@@ -109,7 +109,10 @@ def delete_task(task_id:int):
 
 
 def main():
-    print(sys.argv)
+    """
+    Main function, handles system arguments & passes them to other functions
+    """
+    # print(sys.argv)
     arguments = len(sys.argv)
     if arguments < 2:
         sys.exit("Too few arguments")
