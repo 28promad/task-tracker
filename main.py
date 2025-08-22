@@ -89,9 +89,24 @@ def update(task_id:int, description:str):
         data = json.dumps(tasks, indent=4)
         file.write(data)
 
+
+def delete(task_id:int):
+    with open('data.json', 'r') as file:
+        tasks = json.load(file)
+    task_id = str(task_id)
+    if task_id not in tasks.keys():
+        sys.exit(f"Task ID not found: {task_id}")
+
+    del tasks[task_id]
+    with open('data.json', 'w') as file:
+        data = json.dumps(tasks, indent=4)
+        file.write(data)
+
 task1 = {
     "description":"test task",
     "status": "todo",
     "createdAt": get_time(),
     "updatedAt": get_time(),
 }
+
+delete(7)
