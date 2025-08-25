@@ -24,7 +24,7 @@ def list_tasks(status=""):
         data = json.load(file)
         # print(data, '\n\n')
     if len(data.keys()) == 0:
-        print("No tasks found")
+        sys.exit("No tasks found")
     if not status:
         for task in data.keys():
             headers = list(data[task].keys())
@@ -175,6 +175,13 @@ TABLE_FORMAT = "rounded_grid"
 
 # create a json file to store tasks information
 if not os.path.exists('data.json'):
+    with open('data.json', 'w') as new_file:
+        new_file.write("{\n\t\n}")
+
+with open('data.json', 'r') as file:
+    length = len(file.readlines())
+
+if length == 0:
     with open('data.json', 'w') as new_file:
         new_file.write("{\n\t\n}")
 
