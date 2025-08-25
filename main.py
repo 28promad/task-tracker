@@ -2,6 +2,7 @@ import datetime
 import json
 import sys
 import os
+import tabulate
 
 
 
@@ -25,12 +26,36 @@ def list_tasks(status=""):
     if len(data.keys()) == 0:
         print("No tasks found")
     if not status:
-        for key, value in data.items():
-            print(f"{key}: {value}")
+        for task in data.keys():
+            # print(f"{task}: \n\t{data[task]}")
+            headers = list(data[task].keys())
+
+            # values = list(data[task].values())
+            # values = []
+            temp = []
+            for i in data[task].values():temp.append(i)
+            # values.append(temp)
+            values = [temp]
+
+            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt="rounded_grid")
+            print(table)
 
     for task in data.keys():
         if status == data[task]["status"]:
-            print(data[task])
+            # print(data[task])
+            headers = list(data[task].keys())
+
+            # values = list(data[task].values())
+            # values = []
+            temp = []
+            for i in data[task].values(): temp.append(i)
+            # values.append(temp)
+            values = [temp]
+
+            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt="rounded_grid")
+            print(table)
+
+
 
 
 # adding a new task
