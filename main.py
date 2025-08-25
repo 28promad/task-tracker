@@ -27,32 +27,20 @@ def list_tasks(status=""):
         print("No tasks found")
     if not status:
         for task in data.keys():
-            # print(f"{task}: \n\t{data[task]}")
             headers = list(data[task].keys())
-
-            # values = list(data[task].values())
-            # values = []
             temp = []
             for i in data[task].values():temp.append(i)
-            # values.append(temp)
             values = [temp]
-
-            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt="rounded_grid")
+            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt=TABLE_FORMAT)
             print(table)
 
     for task in data.keys():
         if status == data[task]["status"]:
-            # print(data[task])
             headers = list(data[task].keys())
-
-            # values = list(data[task].values())
-            # values = []
             temp = []
             for i in data[task].values(): temp.append(i)
-            # values.append(temp)
             values = [temp]
-
-            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt="rounded_grid")
+            table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt=TABLE_FORMAT)
             print(table)
 
 
@@ -181,6 +169,9 @@ def main():
 
             mark(int(sys.argv[2]), sys.argv[3])
 
+
+# <-- CONSTANTS
+TABLE_FORMAT = "rounded_grid"
 
 # create a json file to store tasks information
 if not os.path.exists('data.json'):
