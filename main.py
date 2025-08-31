@@ -168,10 +168,40 @@ def main():
                 sys.exit(f"Task ID should be an integer")
 
             mark(int(sys.argv[2]), sys.argv[3])
+        elif sys.argv[1] in ["help", "--h"]:
+            print(PROGRAM_DESCRIPTION)
 
 
 # <-- CONSTANTS
 TABLE_FORMAT = "rounded_grid"
+PROGRAM_DESCRIPTION = """
+Task Tracker
+A CLI tool by Phil
+
+Just as the name suggests you should be able to create and manage
+tasks you've set for yourself, specifically the following properties:
+\tDescription:
+\t\tThe task itself
+\tStatus:
+\t\tThe task status
+\tcreatedAt:
+\t\tTime of task creation
+\tupdatedAt:
+\t\tTime of task update
+
+The available commands are as follows:
+\tadd [task_description]
+\t\t Add a new task
+\tmark [task_id] [status]
+\t\t Mark a task as one of these {"todo", "in-progress", "done"}
+\tupdate [task_id] [description]
+\t\t Update a task with the provided description
+\tdelete [task_id]
+\t\t Delete the task with the specified id 
+
+This is a work-in-progress,
+updated only when I'm\t...\tBORED\t...
+"""
 
 # create a json file to store tasks information
 if not os.path.exists('data.json'):
