@@ -168,7 +168,7 @@ def main():
                 sys.exit(f"Task ID should be an integer")
 
             mark(int(sys.argv[2]), sys.argv[3])
-        elif sys.argv[1] in ["help", "--h"]:
+        elif sys.argv[1] in ["help", "--h", "--Help"]:
             print(PROGRAM_DESCRIPTION)
 
 
