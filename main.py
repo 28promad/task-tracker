@@ -27,8 +27,8 @@ def list_tasks(status=""):
         sys.exit("No tasks found")
     if not status:
         for task in data.keys():
-            headers = list(data[task].keys())
-            temp = []
+            headers = ["ID"] + list(data[task].keys())
+            temp = [list(data.keys()).index(task)]
             for i in data[task].values():temp.append(i)
             values = [temp]
             table = tabulate.tabulate(tabular_data=values, headers=headers, tablefmt=TABLE_FORMAT)
